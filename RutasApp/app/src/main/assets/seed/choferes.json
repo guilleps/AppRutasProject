@@ -1,0 +1,12 @@
+[
+  { "id": 1, "nombre": "Carlos", "apellido": "Ríos Vega", "dni": "70000001", "licencia": "Q70000001", "categoria": "A-IIIa" },
+  { "id": 2, "nombre": "Jorge", "apellido": "Mendoza Paz", "dni": "70000002", "licencia": "Q70000002", "categoria": "A-IIIa" },
+  { "id": 3, "nombre": "Luis", "apellido": "Castro León", "dni": "70000003", "licencia": "Q70000003", "categoria": "A-IIIb" },
+  { "id": 4, "nombre": "Miguel", "apellido": "Torres Sáenz", "dni": "70000004", "licencia": "Q70000004", "categoria": "A-IIIa" },
+  { "id": 5, "nombre": "Pedro", "apellido": "Quispe Rojas", "dni": "70000005", "licencia": "Q70000005", "categoria": "A-IIb" },
+  { "id": 6, "nombre": "Ana", "apellido": "Salazar Díaz", "dni": "70000006", "licencia": "Q70000006", "categoria": "A-IIIa" },
+  { "id": 7, "nombre": "José", "apellido": "Vargas Lino", "dni": "70000007", "licencia": "Q70000007", "categoria": "A-IIIb" },
+  { "id": 8, "nombre": "Rosa", "apellido": "Chávez Moreno", "dni": "70000008", "licencia": "Q70000008", "categoria": "A-IIIa" },
+  { "id": 9, "nombre": "Víctor", "apellido": "Huamán Cruz", "dni": "70000009", "licencia": "Q70000009", "categoria": "A-IIb" },
+  { "id": 10, "nombre": "Raúl", "apellido": "Paredes Ortiz", "dni": "70000010", "licencia": "Q70000010", "categoria": "A-IIIa" }
+]

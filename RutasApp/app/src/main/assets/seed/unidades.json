@@ -1,0 +1,12 @@
+[
+  { "numero": "001", "placa": "T1A-101", "capacidad": 35, "rutaId": 1, "choferId": 1 },
+  { "numero": "002", "placa": "T1A-102", "capacidad": 35, "rutaId": 1, "choferId": 2 },
+  { "numero": "003", "placa": "T1A-103", "capacidad": 40, "rutaId": 1, "choferId": 3 },
+  { "numero": "004", "placa": "T2B-201", "capacidad": 30, "rutaId": 2, "choferId": 4 },
+  { "numero": "005", "placa": "T2B-202", "capacidad": 30, "rutaId": 2, "choferId": 5 },
+  { "numero": "006", "placa": "T2B-203", "capacidad": 35, "rutaId": 2, "choferId": 6 },
+  { "numero": "007", "placa": "T3C-301", "capacidad": 30, "rutaId": 3, "choferId": 7 },
+  { "numero": "008", "placa": "T3C-302", "capacidad": 30, "rutaId": 3, "choferId": 8 },
+  { "numero": "009", "placa": "T4D-401", "capacidad": 40, "rutaId": 4, "choferId": 9 },
+  { "numero": "010", "placa": "T4D-402", "capacidad": 40, "rutaId": 4, "choferId": 10 }
+]

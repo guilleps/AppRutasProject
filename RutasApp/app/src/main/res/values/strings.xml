@@ -1,0 +1,108 @@
+<resources>
+    <string name="app_name">Rutas Nueva California</string>
+
+    <!-- Comunes -->
+    <string name="accion_atras">Atrás</string>
+    <string name="accion_cancelar">Cancelar</string>
+    <string name="accion_aceptar">Aceptar</string>
+    <string name="accion_cerrar_sesion">Cerrar sesión</string>
+    <string name="mostrar_contrasena">Mostrar contraseña</string>
+    <string name="ocultar_contrasena">Ocultar contraseña</string>
+    <string name="cargando">Cargando…</string>
+    <string name="en_construccion_titulo">En construcción</string>
+    <string name="en_construccion_detalle">Esta sección llegará en la fase %1$s del plan.</string>
+    <string name="cerrar_sesion_titulo">¿Cerrar sesión?</string>
+    <string name="cerrar_sesion_mensaje">Tendrás que volver a ingresar tu correo y contraseña.</string>
+    <string name="logo_descripcion">Logo de Nueva California</string>
+
+    <!-- Campos -->
+    <string name="campo_correo">Correo</string>
+    <string name="campo_contrasena">Contraseña</string>
+    <string name="campo_confirmar_contrasena">Confirmar contraseña</string>
+    <string name="campo_nueva_contrasena">Nueva contraseña</string>
+    <string name="campo_nombre">Nombre</string>
+    <string name="campo_apellido">Apellido</string>
+    <string name="campo_celular">Celular</string>
+    <string name="campo_codigo">Código de 6 dígitos</string>
+
+    <!-- Validaciones -->
+    <string name="error_campo_obligatorio">Este campo es obligatorio.</string>
+    <string name="error_correo_invalido">Ingresa un correo válido.</string>
+    <string name="error_nombre_invalido">Solo letras, entre 2 y 50 caracteres.</string>
+    <string name="error_celular_invalido">Debe tener 9 dígitos y empezar con 9.</string>
+    <string name="error_contrasena_insegura">Mínimo 8 caracteres, con al menos una letra y un número.</string>
+    <string name="error_contrasenas_distintas">Las contraseñas no coinciden.</string>
+    <string name="error_codigo_formato">El código tiene 6 dígitos.</string>
+
+    <!-- Errores de negocio -->
+    <string name="error_credenciales">Correo o contraseña incorrectos.</string>
+    <string name="error_demasiados_intentos">Demasiados intentos. Vuelve a intentarlo en %1$d s.</string>
+    <string name="error_correo_registrado">Ya existe una cuenta con ese correo.</string>
+    <string name="error_celular_registrado">Ese número de celular ya está registrado.</string>
+    <string name="error_codigo_invalido">El código no es válido.</string>
+    <string name="error_codigo_expirado">El código expiró. Solicita uno nuevo.</string>
+    <string name="error_no_encontrado">El registro ya no existe.</string>
+    <string name="error_datos_invalidos">Revisa los datos ingresados.</string>
+    <string name="error_inesperado">Ocurrió un error inesperado. Inténtalo de nuevo.</string>
+    <string name="error_duplicado_letra">Ya existe una ruta con esa letra.</string>
+    <string name="error_duplicado_placa">Ya existe una unidad con esa placa.</string>
+    <string name="error_duplicado_numero">Ya existe una unidad con ese número.</string>
+    <string name="error_duplicado_dni">Ya existe un conductor con ese DNI.</string>
+    <string name="error_duplicado_licencia">Ya existe un conductor con esa licencia.</string>
+    <string name="error_duplicado_tarifa">Esa ruta ya tiene una tarifa de ese tipo.</string>
+    <string name="error_duplicado_horario">Esa ruta ya tiene un horario.</string>
+    <string name="error_duplicado_chofer">Ese conductor ya está asignado a otra unidad.</string>
+
+    <!-- Inicio -->
+    <string name="inicio_titulo">Rutas Nueva California</string>
+    <string name="inicio_subtitulo">Consulta rutas, horarios, tarifas y unidades cercanas en Trujillo.</string>
+    <string name="inicio_empezar">EMPEZAR</string>
+
+    <!-- Login -->
+    <string name="login_titulo">Iniciar sesión</string>
+    <string name="login_descripcion">Ingresa con el correo y la contraseña de tu cuenta.</string>
+    <string name="login_entrar">ENTRAR</string>
+    <string name="login_recuperar">¿Olvidaste tu contraseña?</string>
+    <string name="login_sin_cuenta">¿Aún no tienes cuenta?</string>
+    <string name="login_crear_cuenta">CREAR CUENTA</string>
+    <string name="aviso_cuenta_creada">Cuenta creada. Ya puedes iniciar sesión.</string>
+    <string name="aviso_contrasena_restablecida">Contraseña actualizada. Inicia sesión con la nueva.</string>
+
+    <!-- Registro -->
+    <string name="registro_titulo">Crear cuenta</string>
+    <string name="registro_descripcion">Regístrate como pasajero para comentar y guardar tu perfil.</string>
+    <string name="registro_boton">REGISTRARME</string>
+    <string name="registro_ya_tengo_cuenta">Ya tengo una cuenta</string>
+
+    <!-- Recuperar contraseña -->
+    <string name="recuperar_titulo">Recuperar contraseña</string>
+    <string name="recuperar_paso_correo">Ingresa el correo de tu cuenta y te enviaremos un código.</string>
+    <string name="recuperar_enviar">ENVIAR CÓDIGO</string>
+    <string name="recuperar_codigo_enviado">Si el correo está registrado, recibirás un código de 6 dígitos válido por 10 minutos.</string>
+    <string name="recuperar_codigo_depuracion">Modo simulado (solo debug): tu código es %1$s</string>
+    <string name="recuperar_validar">VALIDAR CÓDIGO</string>
+    <string name="recuperar_reenviar">Enviar un código nuevo</string>
+    <string name="recuperar_paso_contrasena">Crea tu nueva contraseña.</string>
+    <string name="recuperar_guardar">GUARDAR CONTRASEÑA</string>
+
+    <!-- Pasajero -->
+    <string name="tab_ajustes">Ajustes</string>
+    <string name="tab_info">Info</string>
+    <string name="tab_mapa">Mapa</string>
+    <string name="tab_comentarios">Comentarios</string>
+    <string name="tab_perfil">Perfil</string>
+    <string name="ajustes_titulo">Ajustes</string>
+    <string name="ajustes_cuenta">Cuenta</string>
+    <string name="ajustes_version">Versión %1$s</string>
+
+    <!-- Administrador -->
+    <string name="admin_bienvenida">Bienvenido, %1$s</string>
+    <string name="admin_bienvenida_sin_nombre">Bienvenido</string>
+    <string name="admin_gestionar">GESTIONAR</string>
+    <string name="admin_horarios">Horarios</string>
+    <string name="admin_tarifas">Tarifas</string>
+    <string name="admin_rutas">Rutas</string>
+    <string name="admin_conductores">Conductores</string>
+    <string name="admin_vehiculos">Vehículos</string>
+    <string name="admin_comentarios">Comentarios</string>
+</resources>

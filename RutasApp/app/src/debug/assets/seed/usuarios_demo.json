@@ -1,0 +1,26 @@
+[
+  {
+    "nombre": "Admin",
+    "apellido": "Nueva California",
+    "correo": "admin@demo.pe",
+    "celular": "900000001",
+    "rol": "ADMINISTRADOR",
+    "contrasena": "Admin2026"
+  },
+  {
+    "nombre": "María",
+    "apellido": "López Ruiz",
+    "correo": "maria@demo.pe",
+    "celular": "900000002",
+    "rol": "PASAJERO",
+    "contrasena": "Pasajero2026"
+  },
+  {
+    "nombre": "Diego",
+    "apellido": "Sánchez Gil",
+    "correo": "diego@demo.pe",
+    "celular": "900000003",
+    "rol": "PASAJERO",
+    "contrasena": "Pasajero2026"
+  }
+]

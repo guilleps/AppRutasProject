@@ -1,0 +1,133 @@
+<resources>
+    <!-- Acciones comunes -->
+    <string name="accion_guardar">GUARDAR</string>
+    <string name="accion_vaciar_todo">VACIAR TODO</string>
+    <string name="accion_restaurar_todo">RESTAURAR TODO</string>
+    <string name="accion_modificar">Modificar</string>
+    <string name="accion_eliminar">Eliminar</string>
+    <string name="accion_confirmar">Confirmar</string>
+    <string name="accion_elegir">Elegir</string>
+    <string name="accion_mostrar_todos">Mostrar todos</string>
+    <string name="accion_cambiar">Cambiar</string>
+
+    <!-- Mensajes de los CU -->
+    <string name="form_guardado_exitoso">Guardado exitoso.</string>
+    <string name="form_modificacion_exitosa">Modificación exitosa.</string>
+    <string name="form_eliminacion_exitosa">Eliminación exitosa.</string>
+    <string name="form_revisar_campos">Hay datos incompletos o no válidos. Revisa los campos marcados.</string>
+    <string name="form_no_encontrado">El registro ya no existe.</string>
+    <string name="eliminar_titulo">¿Eliminar %1$s?</string>
+    <string name="eliminar_mensaje_simple">Esta acción no se puede deshacer.</string>
+    <string name="sin_asignar">Sin asignar</string>
+
+    <!-- Validaciones del catálogo -->
+    <string name="error_seleccion_obligatoria">Selecciona una opción.</string>
+    <string name="error_texto_longitud">Debe tener entre %1$d y %2$d caracteres.</string>
+    <string name="error_precio">Ingresa un monto entre S/ 0.01 y S/ %1$s (por ejemplo 2.50).</string>
+    <string name="error_rango">Debe ser un número entre %1$d y %2$d.</string>
+    <string name="error_dni">El DNI tiene 8 dígitos.</string>
+    <string name="error_licencia">Una letra y 8 dígitos (por ejemplo Q12345678).</string>
+    <string name="error_placa">Formato ABC-123 (por ejemplo T1A-101).</string>
+    <string name="error_numero_unidad">Entre 1 y 4 dígitos.</string>
+    <string name="error_letra_ruta">Una o dos letras mayúsculas (por ejemplo A).</string>
+    <string name="error_horas_iguales">La hora del último bus debe ser distinta a la del primero.</string>
+    <string name="error_puntos_insuficientes">Marca al menos %1$d puntos en el mapa.</string>
+
+    <!-- Tarifas -->
+    <string name="tarifas_titulo">Gestionar tarifas</string>
+    <string name="tarifas_agregar">Agregar nueva tarifa</string>
+    <string name="tarifas_vacio">No existen tarifas</string>
+    <string name="tarifas_filtro_todas">Todas</string>
+    <string name="tarifa_form_nueva">Agregar tarifa</string>
+    <string name="tarifa_form_editar">Modificar tarifa</string>
+    <string name="campo_ruta">Ruta</string>
+    <string name="campo_tipo_tarifa">Tipo de pasajero</string>
+    <string name="campo_precio">Precio (S/)</string>
+    <string name="campo_descripcion">Descripción</string>
+    <string name="campo_restriccion">Restricción (opcional)</string>
+    <string name="tarifa_item_titulo">Ruta %1$s · %2$s</string>
+    <string name="precio_formato">S/ %1$s</string>
+    <string name="tarifa_tipo_ocupado">%1$s (ya existe)</string>
+    <string name="tarifa_eliminar_objeto">la tarifa %1$s de la ruta %2$s</string>
+    <string name="tipo_tarifa_general">General</string>
+    <string name="tipo_tarifa_universitario">Universitario</string>
+    <string name="tipo_tarifa_escolar">Escolar</string>
+    <string name="tipo_tarifa_adulto_mayor">Adulto mayor</string>
+
+    <!-- Choferes -->
+    <string name="choferes_titulo">Gestionar conductores</string>
+    <string name="choferes_agregar">Agregar nuevo conductor</string>
+    <string name="choferes_vacio">No existen choferes registrados</string>
+    <string name="choferes_vacio_busqueda">No existen choferes</string>
+    <string name="choferes_buscar">Buscar por DNI</string>
+    <string name="chofer_form_nuevo">Agregar conductor</string>
+    <string name="chofer_form_editar">Modificar conductor</string>
+    <string name="campo_dni">DNI</string>
+    <string name="campo_licencia">N.º de licencia</string>
+    <string name="campo_categoria">Categoría de licencia</string>
+    <string name="chofer_item_detalle">DNI %1$s · Licencia %2$s (%3$s)</string>
+    <string name="chofer_con_unidad">Maneja la unidad %1$s</string>
+    <string name="chofer_disponible">Disponible</string>
+    <string name="chofer_eliminar_asignado">Maneja la unidad %1$s. Al eliminarlo, esa unidad quedará sin conductor.</string>
+
+    <!-- Horarios -->
+    <string name="horarios_titulo">Gestionar horarios</string>
+    <string name="horarios_agregar">Agregar nuevo horario</string>
+    <string name="horarios_vacio">No existen horarios</string>
+    <string name="horario_form_nuevo">Agregar horario</string>
+    <string name="horario_form_editar">Modificar horario</string>
+    <string name="campo_primer_bus">Primer bus</string>
+    <string name="campo_ultimo_bus">Último bus</string>
+    <string name="campo_frecuencia">Frecuencia (minutos)</string>
+    <string name="horario_item_detalle">%1$s – %2$s · cada %3$d min</string>
+    <string name="horario_sin_rutas">Todas las rutas ya tienen horario</string>
+    <string name="horario_eliminar_objeto">el horario de la ruta %1$s</string>
+    <string name="horario_eliminar_mensaje">La ruta quedará disponible para asignarle otro horario.</string>
+
+    <!-- Unidades -->
+    <string name="unidades_titulo">Gestionar vehículos</string>
+    <string name="unidades_agregar">Agregar nueva unidad</string>
+    <string name="unidades_vacio">No existen unidades registradas</string>
+    <string name="unidades_vacio_busqueda">No existen unidades</string>
+    <string name="unidades_buscar">Buscar por número</string>
+    <string name="unidad_form_nueva">Agregar unidad</string>
+    <string name="unidad_form_editar">Modificar unidad</string>
+    <string name="campo_numero_unidad">Número de unidad</string>
+    <string name="campo_placa">Placa</string>
+    <string name="campo_capacidad">Capacidad (pasajeros)</string>
+    <string name="campo_chofer">Conductor</string>
+    <string name="unidad_buscar_chofer">Buscar conductor disponible por DNI</string>
+    <string name="unidad_sin_choferes">No existen choferes disponibles</string>
+    <string name="unidad_item_titulo">Unidad %1$s · %2$s</string>
+    <string name="unidad_item_detalle">%1$s · %2$s · %3$d pasajeros</string>
+    <string name="unidad_ruta">Ruta %1$s</string>
+    <string name="unidad_sin_ruta">Sin ruta</string>
+    <string name="unidad_sin_chofer">Sin conductor</string>
+    <string name="unidad_eliminar_objeto">la unidad %1$s</string>
+    <string name="unidad_eliminar_mensaje">Su conductor quedará disponible para otra unidad.</string>
+    <string name="sin_rutas">No existen rutas</string>
+
+    <!-- Rutas -->
+    <string name="rutas_titulo">Gestionar rutas</string>
+    <string name="rutas_agregar">Agregar nueva ruta</string>
+    <string name="rutas_vacio">No existen rutas</string>
+    <string name="ruta_form_nueva">Agregar ruta</string>
+    <string name="ruta_form_editar">Modificar ruta</string>
+    <string name="campo_letra">Letra</string>
+    <string name="campo_nombre_ruta">Nombre de la ruta</string>
+    <string name="campo_color">Color en el mapa</string>
+    <string name="ruta_item_detalle">Ida: %1$d · Vuelta: %2$d puntos</string>
+    <string name="ruta_sentido_ida">Ida</string>
+    <string name="ruta_sentido_vuelta">Vuelta</string>
+    <string name="ruta_puntos">Recorrido de %1$s: %2$d puntos</string>
+    <string name="ruta_ayuda_mapa">Toca el mapa para agregar puntos en orden.</string>
+    <string name="ruta_deshacer">Deshacer</string>
+    <string name="ruta_vaciar_puntos">Vaciar puntos</string>
+    <string name="ruta_copiar_ida">Vuelta = ida al revés</string>
+    <string name="ruta_mapa_sin_clave">El mapa no está disponible: falta la clave de Google Maps (MAPS_API_KEY en secrets.properties). Puedes editar los datos, pero no los puntos.</string>
+    <string name="ruta_eliminar_objeto">la ruta %1$s</string>
+    <string name="ruta_eliminar_mensaje_con_horario">También se eliminarán su horario, sus tarifas (%1$d) y sus comentarios (%2$d). Las unidades asignadas (%3$d) quedarán sin ruta y podrás reasignarlas en Vehículos.</string>
+    <string name="ruta_eliminar_mensaje">También se eliminarán sus tarifas (%1$d) y sus comentarios (%2$d). Las unidades asignadas (%3$d) quedarán sin ruta y podrás reasignarlas en Vehículos.</string>
+    <string name="color_seleccionado">Color %1$s, seleccionado</string>
+    <string name="color_opcion">Color %1$s</string>
+</resources>

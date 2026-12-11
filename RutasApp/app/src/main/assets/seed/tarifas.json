@@ -1,0 +1,17 @@
+[
+  { "rutaId": 1, "tipo": "GENERAL", "precioCentimos": 250, "descripcion": "Pasaje completo" },
+  { "rutaId": 1, "tipo": "UNIVERSITARIO", "precioCentimos": 150, "descripcion": "Medio pasaje universitario", "restriccion": "Presentar carné universitario vigente" },
+  { "rutaId": 1, "tipo": "ESCOLAR", "precioCentimos": 100, "descripcion": "Medio pasaje escolar", "restriccion": "Solo con uniforme o carné escolar" },
+
+  { "rutaId": 2, "tipo": "GENERAL", "precioCentimos": 200, "descripcion": "Pasaje completo" },
+  { "rutaId": 2, "tipo": "UNIVERSITARIO", "precioCentimos": 120, "descripcion": "Medio pasaje universitario", "restriccion": "Presentar carné universitario vigente" },
+  { "rutaId": 2, "tipo": "ESCOLAR", "precioCentimos": 80, "descripcion": "Medio pasaje escolar", "restriccion": "Solo con uniforme o carné escolar" },
+
+  { "rutaId": 3, "tipo": "GENERAL", "precioCentimos": 180, "descripcion": "Pasaje completo" },
+  { "rutaId": 3, "tipo": "UNIVERSITARIO", "precioCentimos": 100, "descripcion": "Medio pasaje universitario", "restriccion": "Presentar carné universitario vigente" },
+  { "rutaId": 3, "tipo": "ESCOLAR", "precioCentimos": 80, "descripcion": "Medio pasaje escolar", "restriccion": "Solo con uniforme o carné escolar" },
+
+  { "rutaId": 4, "tipo": "GENERAL", "precioCentimos": 300, "descripcion": "Pasaje completo" },
+  { "rutaId": 4, "tipo": "UNIVERSITARIO", "precioCentimos": 180, "descripcion": "Medio pasaje universitario", "restriccion": "Presentar carné universitario vigente" },
+  { "rutaId": 4, "tipo": "ADULTO_MAYOR", "precioCentimos": 150, "descripcion": "Pasaje adulto mayor", "restriccion": "Mayores de 65 años con DNI" }
+]

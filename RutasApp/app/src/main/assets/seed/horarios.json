@@ -1,0 +1,6 @@
+[
+  { "rutaId": 1, "primerBus": "05:00", "ultimoBus": "23:00", "frecuenciaMin": 8 },
+  { "rutaId": 2, "primerBus": "05:30", "ultimoBus": "22:30", "frecuenciaMin": 10 },
+  { "rutaId": 3, "primerBus": "06:00", "ultimoBus": "22:00", "frecuenciaMin": 12 },
+  { "rutaId": 4, "primerBus": "05:00", "ultimoBus": "23:30", "frecuenciaMin": 7 }
+]

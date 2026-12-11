@@ -1,0 +1,17 @@
+[
+  { "rutaId": 1, "correoAutor": "maria@demo.pe", "texto": "La ruta A pasó puntual por el óvalo Larco, muy buen servicio.", "haceMinutos": 15 },
+  { "rutaId": 1, "correoAutor": "diego@demo.pe", "texto": "En hora punta el bus va muy lleno, ojalá aumenten la frecuencia.", "haceMinutos": 50 },
+  { "rutaId": 1, "correoAutor": "maria@demo.pe", "texto": "El chofer de la unidad 002 fue muy amable.", "haceMinutos": 180 },
+  { "rutaId": 1, "correoAutor": "diego@demo.pe", "texto": "Tardó unos 15 minutos en pasar por la avenida España.", "haceMinutos": 1440 },
+  { "rutaId": 2, "correoAutor": "maria@demo.pe", "texto": "La ruta B es la más rápida para llegar al Real Plaza.", "haceMinutos": 30 },
+  { "rutaId": 2, "correoAutor": "diego@demo.pe", "texto": "Buses limpios y con buena ventilación.", "haceMinutos": 240 },
+  { "rutaId": 2, "correoAutor": "maria@demo.pe", "texto": "Hoy hubo desvío por obras en la avenida América.", "haceMinutos": 600 },
+  { "rutaId": 2, "correoAutor": "diego@demo.pe", "texto": "Respetan el medio pasaje universitario sin problemas.", "haceMinutos": 2880 },
+  { "rutaId": 3, "correoAutor": "maria@demo.pe", "texto": "Perfecta para ir a la universidad temprano.", "haceMinutos": 45 },
+  { "rutaId": 3, "correoAutor": "diego@demo.pe", "texto": "El último bus pasó un poco antes de las 10 p. m.", "haceMinutos": 720 },
+  { "rutaId": 3, "correoAutor": "maria@demo.pe", "texto": "Sería bueno tener más unidades los sábados.", "haceMinutos": 4320 },
+  { "rutaId": 4, "correoAutor": "diego@demo.pe", "texto": "La ruta D me deja justo en el terrapuerto, excelente.", "haceMinutos": 20 },
+  { "rutaId": 4, "correoAutor": "maria@demo.pe", "texto": "La frecuencia es buena incluso de noche.", "haceMinutos": 360 },
+  { "rutaId": 4, "correoAutor": "diego@demo.pe", "texto": "El paradero de Alto Trujillo necesita mejor señalización.", "haceMinutos": 1500 },
+  { "rutaId": 4, "correoAutor": "maria@demo.pe", "texto": "Viaje tranquilo y seguro, gracias.", "haceMinutos": 5000 }
+]

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        Permisos: el SDK de Maps agrega INTERNET y ACCESS_NETWORK_STATE para descargar el mapa.
+        La ubicación (ACCESS_FINE/COARSE_LOCATION) se pedirá recién en F4.
+
+        allowBackup=false y las reglas de extracción excluyen la base local y la sesión:
+        las cuentas y el token de sesión nunca salen del dispositivo por un respaldo.
+    -->
+    <application
+        android:name=".RutasApplication"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.RutasApp">
+
+        <!-- La clave sale de secrets.properties (no versionado). Si está vacía, la app no muestra el mapa. -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="${mapsApiKey}" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.RutasApp"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>
