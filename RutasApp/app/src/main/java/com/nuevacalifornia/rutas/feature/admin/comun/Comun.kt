@@ -1,23 +1,12 @@
 package com.nuevacalifornia.rutas.feature.admin.comun
 
-import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.nuevacalifornia.rutas.R
 import com.nuevacalifornia.rutas.core.designsystem.componentes.DialogoConfirmacion
 import com.nuevacalifornia.rutas.core.ui.UiText
-import com.nuevacalifornia.rutas.domain.model.TipoTarifa
 import com.nuevacalifornia.rutas.domain.validacion.Montos
 import com.nuevacalifornia.rutas.domain.validacion.Validaciones
-
-@get:StringRes
-val TipoTarifa.etiqueta: Int
-    get() = when (this) {
-        TipoTarifa.GENERAL -> R.string.tipo_tarifa_general
-        TipoTarifa.UNIVERSITARIO -> R.string.tipo_tarifa_universitario
-        TipoTarifa.ESCOLAR -> R.string.tipo_tarifa_escolar
-        TipoTarifa.ADULTO_MAYOR -> R.string.tipo_tarifa_adulto_mayor
-    }
 
 /** Mensajes de validación compartidos por los formularios del administrador. */
 internal object Errores {

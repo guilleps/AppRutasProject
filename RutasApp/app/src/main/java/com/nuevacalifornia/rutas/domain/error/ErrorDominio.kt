@@ -19,5 +19,11 @@ sealed class ErrorDominio(mensaje: String) : Exception(mensaje) {
     class Duplicado(val campo: Campo) : ErrorDominio("Valor duplicado en $campo")
     class NoEncontrado : ErrorDominio("Registro no encontrado")
 
+    /** La operación necesita un usuario con sesión iniciada y no lo hay (por ejemplo, la sesión se cerró). */
+    class SesionRequerida : ErrorDominio("Se requiere una sesión activa")
+
+    /** No se pudo leer o guardar la foto elegida. */
+    class ImagenInvalida : ErrorDominio("Imagen inválida")
+
     enum class Campo { LETRA_RUTA, PLACA, NUMERO_UNIDAD, DNI, LICENCIA, TIPO_TARIFA, HORARIO_RUTA, CHOFER_ASIGNADO }
 }

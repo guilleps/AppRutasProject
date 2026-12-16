@@ -1,26 +1,19 @@
 package com.nuevacalifornia.rutas.feature.admin.tarifas
 
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuevacalifornia.rutas.R
+import com.nuevacalifornia.rutas.core.designsystem.componentes.FiltroRutas
 import com.nuevacalifornia.rutas.core.designsystem.componentes.ItemGestion
 import com.nuevacalifornia.rutas.core.designsystem.componentes.ListaGestion
 import com.nuevacalifornia.rutas.domain.validacion.Montos
 import com.nuevacalifornia.rutas.feature.admin.comun.DialogoEliminar
-import com.nuevacalifornia.rutas.feature.admin.comun.MensajesLista
-import com.nuevacalifornia.rutas.feature.admin.comun.etiqueta
+import com.nuevacalifornia.rutas.core.ui.formulario.MensajesLista
+import com.nuevacalifornia.rutas.core.ui.etiqueta
 
 @Composable
 fun TarifasRoute(
@@ -64,23 +57,12 @@ fun TarifasScreen(
         mensajeVacio = stringResource(R.string.tarifas_vacio),
         cabecera = {
             // Filtro por ruta (D11): cada ruta tiene su propio tarifario.
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.horizontalScroll(rememberScrollState()),
-            ) {
-                FilterChip(
-                    selected = estado.filtroRutaId == null,
-                    onClick = { onFiltrar(null) },
-                    label = { Text(stringResource(R.string.tarifas_filtro_todas)) },
-                )
-                estado.rutas.forEach { ruta ->
-                    FilterChip(
-                        selected = estado.filtroRutaId == ruta.id,
-                        onClick = { onFiltrar(ruta.id) },
-                        label = { Text(stringResource(R.string.campo_ruta) + " " + ruta.letra) },
-                    )
-                }
-            }
+            FiltroRutas(
+                rutas = estado.rutas,
+                seleccion = estado.filtroRutaId,
+                onSeleccion = onFiltrar,
+                textoTodas = stringResource(R.string.tarifas_filtro_todas),
+            )
         },
     ) {
         items(estado.tarifas, key = { it.tarifa.id }) { item ->

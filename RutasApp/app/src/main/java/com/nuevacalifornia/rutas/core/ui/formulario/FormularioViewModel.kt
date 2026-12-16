@@ -71,6 +71,10 @@ abstract class FormularioViewModel<F, C>(
     /** Campo al que pertenece un error de dominio (por ejemplo, una placa repetida). */
     protected open fun campoDeError(error: Throwable): C? = null
 
+    /** Mensaje al guardar; cada CU puede usar el suyo (por ejemplo, "Comentario publicado"). */
+    protected open fun mensajeExito(esEdicion: Boolean): UiText =
+        UiText.de(if (esEdicion) R.string.form_modificacion_exitosa else R.string.form_guardado_exitoso)
+
     protected fun iniciar() {
         val id = id ?: return
         viewModelScope.launch {
@@ -110,8 +114,7 @@ abstract class FormularioViewModel<F, C>(
             persistir(id, s.datos)
                 .onSuccess {
                     _estado.update { it.copy(guardando = false, original = it.datos) }
-                    val mensaje = if (s.esEdicion) R.string.form_modificacion_exitosa else R.string.form_guardado_exitoso
-                    _efectos.send(FormularioEfecto.Guardado(UiText.de(mensaje)))
+                    _efectos.send(FormularioEfecto.Guardado(mensajeExito(s.esEdicion)))
                 }
                 .onFailure { e ->
                     val campo = campoDeError(e)

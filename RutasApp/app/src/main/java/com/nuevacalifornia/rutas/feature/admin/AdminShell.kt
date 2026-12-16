@@ -2,12 +2,8 @@ package com.nuevacalifornia.rutas.feature.admin
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
@@ -15,8 +11,6 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.nuevacalifornia.rutas.R
-import com.nuevacalifornia.rutas.core.designsystem.componentes.EnConstruccion
-import com.nuevacalifornia.rutas.core.designsystem.componentes.RutasTopBar
 import com.nuevacalifornia.rutas.core.ui.LocalAvisos
 import com.nuevacalifornia.rutas.core.ui.rememberAvisos
 import com.nuevacalifornia.rutas.feature.admin.choferes.ChoferFormRoute
@@ -30,6 +24,10 @@ import com.nuevacalifornia.rutas.feature.admin.tarifas.TarifaFormRoute
 import com.nuevacalifornia.rutas.feature.admin.tarifas.TarifasRoute
 import com.nuevacalifornia.rutas.feature.admin.unidades.UnidadFormRoute
 import com.nuevacalifornia.rutas.feature.admin.unidades.UnidadesRoute
+import com.nuevacalifornia.rutas.feature.comentarios.AgregarComentarioKey
+import com.nuevacalifornia.rutas.feature.comentarios.AgregarComentarioRoute
+import com.nuevacalifornia.rutas.feature.comentarios.ComentariosKey
+import com.nuevacalifornia.rutas.feature.comentarios.ComentariosRoute
 import kotlinx.serialization.Serializable
 
 /** Secciones del menú Gestionar (CU 14–35). */
@@ -57,7 +55,6 @@ enum class SeccionAdmin(@param:StringRes val titulo: Int, @param:DrawableRes val
 @Serializable data class ChoferFormKey(val id: Long? = null) : NavKey
 @Serializable data object UnidadesKey : NavKey
 @Serializable data class UnidadFormKey(val id: Long? = null) : NavKey
-@Serializable data object ComentariosAdminKey : NavKey
 
 private fun SeccionAdmin.clave(): NavKey = when (this) {
     SeccionAdmin.HORARIOS -> HorariosKey
@@ -65,7 +62,7 @@ private fun SeccionAdmin.clave(): NavKey = when (this) {
     SeccionAdmin.RUTAS -> RutasKey
     SeccionAdmin.CONDUCTORES -> ChoferesKey
     SeccionAdmin.VEHICULOS -> UnidadesKey
-    SeccionAdmin.COMENTARIOS -> ComentariosAdminKey
+    SeccionAdmin.COMENTARIOS -> ComentariosKey
 }
 
 /** Grafo del administrador: menú "Gestionar", listas y formularios. */
@@ -116,17 +113,12 @@ fun AdminShell() {
                 }
                 entry<RutaFormKey> { clave -> RutaFormRoute(id = clave.id, onCerrar = atras) }
 
-                entry<ComentariosAdminKey> { SeccionPendiente(SeccionAdmin.COMENTARIOS, fase = "F3", onAtras = atras) }
+                entry<ComentariosKey> {
+                    ComentariosRoute(onAtras = atras, onComentar = { rutaId -> ir(AgregarComentarioKey(rutaId)) })
+                }
+                entry<AgregarComentarioKey> { clave -> AgregarComentarioRoute(rutaInicial = clave.rutaId, onCerrar = atras) }
             },
         )
     }
 }
 
-@Composable
-private fun SeccionPendiente(seccion: SeccionAdmin, fase: String, onAtras: () -> Unit) {
-    Scaffold(
-        topBar = { RutasTopBar(titulo = stringResource(seccion.titulo), onAtras = onAtras) },
-    ) { padding ->
-        EnConstruccion(fase = fase, modifier = Modifier.padding(padding))
-    }
-}

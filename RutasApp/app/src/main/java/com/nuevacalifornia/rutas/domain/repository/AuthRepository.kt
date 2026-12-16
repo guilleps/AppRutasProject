@@ -1,5 +1,6 @@
 package com.nuevacalifornia.rutas.domain.repository
 
+import com.nuevacalifornia.rutas.domain.model.DatosPerfil
 import com.nuevacalifornia.rutas.domain.model.EstadoSesion
 import com.nuevacalifornia.rutas.domain.model.NuevoUsuario
 import com.nuevacalifornia.rutas.domain.model.SolicitudRecuperacion
@@ -36,4 +37,13 @@ interface SesionRepository {
 
 interface UsuarioRepository {
     fun observarUsuario(id: Long): Flow<Usuario?>
+
+    /** CU Modificar cuenta. Falla con `ErrorDominio.CelularYaRegistrado` si otro usuario usa ese celular. */
+    suspend fun actualizarPerfil(id: Long, datos: DatosPerfil): Result<Unit>
+
+    /**
+     * Cambia la foto de perfil. [origen] es la imagen elegida por la persona (URI de contenido);
+     * `null` la quita. Falla con `ErrorDominio.ImagenInvalida` si no se puede leer.
+     */
+    suspend fun actualizarFoto(id: Long, origen: String?): Result<Unit>
 }

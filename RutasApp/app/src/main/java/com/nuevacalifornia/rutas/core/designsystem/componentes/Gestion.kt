@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -50,13 +52,15 @@ import com.nuevacalifornia.rutas.core.ui.UiText
 fun ListaGestion(
     titulo: String,
     textoAgregar: String,
-    onAtras: () -> Unit,
+    // Nulo cuando la lista es la raíz de una pestaña (sin flecha de volver).
+    onAtras: (() -> Unit)?,
     onAgregar: () -> Unit,
     cargando: Boolean,
     vacio: Boolean,
     mensajeVacio: String,
     modifier: Modifier = Modifier,
     cabecera: (@Composable ColumnScope.() -> Unit)? = null,
+    estadoLista: LazyListState = rememberLazyListState(),
     contenido: LazyListScope.() -> Unit,
 ) {
     Scaffold(
@@ -90,6 +94,7 @@ fun ListaGestion(
                 cargando -> PantallaCargando()
                 vacio -> EstadoVacio(titulo = mensajeVacio)
                 else -> LazyColumn(
+                    state = estadoLista,
                     // Espacio inferior para que el botón flotante no tape el último elemento.
                     contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 96.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -190,6 +195,9 @@ fun FormularioGestion(
     modifier: Modifier = Modifier,
     // Se desactiva mientras se arrastra un mapa dentro del formulario, para que el gesto mueva el mapa.
     desplazable: Boolean = true,
+    textoGuardar: String = stringResource(R.string.accion_guardar),
+    // Nulo oculta el botón (por ejemplo, Agregar comentario no tiene "Vaciar todo").
+    textoReiniciar: String? = stringResource(if (esEdicion) R.string.accion_restaurar_todo else R.string.accion_vaciar_todo),
     contenido: @Composable ColumnScope.() -> Unit,
 ) {
     Scaffold(
@@ -216,12 +224,8 @@ fun FormularioGestion(
                 contenido()
                 error?.let { Mensaje(it) }
                 Spacer(Modifier.height(4.dp))
-                BotonPrimario(texto = stringResource(R.string.accion_guardar), onClick = onGuardar, cargando = guardando)
-                BotonSecundario(
-                    texto = stringResource(if (esEdicion) R.string.accion_restaurar_todo else R.string.accion_vaciar_todo),
-                    onClick = onReiniciar,
-                    habilitado = !guardando,
-                )
+                BotonPrimario(texto = textoGuardar, onClick = onGuardar, cargando = guardando)
+                textoReiniciar?.let { BotonSecundario(texto = it, onClick = onReiniciar, habilitado = !guardando) }
             }
         }
     }

@@ -1,4 +1,4 @@
-﻿package com.nuevacalifornia.rutas.data.repository
+package com.nuevacalifornia.rutas.data.repository
 
 import com.nuevacalifornia.rutas.core.di.DefaultDispatcher
 import com.nuevacalifornia.rutas.data.local.dao.UsuarioDao
@@ -29,18 +29,18 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 /**
- * AutenticaciÃ³n en modo simulado (D8): las cuentas viven en Room y las contraseÃ±as se guardan
- * con hash PBKDF2. Medidas de seguridad aplicadas aunque sea una simulaciÃ³n:
+ * Autenticación en modo simulado (D8): las cuentas viven en Room y las contraseñas se guardan
+ * con hash PBKDF2. Medidas de seguridad aplicadas aunque sea una simulación:
  *
  * - Correo normalizado antes de buscar o guardar.
- * - Mismo costo de verificaciÃ³n exista o no el correo (hash seÃ±uelo), para no revelar cuentas.
+ * - Mismo costo de verificación exista o no el correo (hash señuelo), para no revelar cuentas.
  * - Bloqueo temporal tras varios fallos seguidos ([LimitadorIntentos]).
- * - Token de sesiÃ³n aleatorio de 256 bits.
- * - RecuperaciÃ³n con cÃ³digo de 6 dÃ­gitos de un solo uso, vigencia de 10 minutos y mÃ¡ximo
+ * - Token de sesión aleatorio de 256 bits.
+ * - Recuperación con código de 6 dígitos de un solo uso, vigencia de 10 minutos y máximo
  *   5 intentos. La respuesta es la misma exista o no el correo.
  *
- * El cÃ³digo de recuperaciÃ³n se devuelve en `codigoDepuracion` solo porque aquÃ­ no hay servidor
- * que envÃ­e correos; la UI lo muestra Ãºnicamente en compilaciones debug.
+ * El código de recuperación se devuelve en `codigoDepuracion` solo porque aquí no hay servidor
+ * que envíe correos; la UI lo muestra únicamente en compilaciones debug.
  */
 @Singleton
 class SimuladoAuthRepository @Inject constructor(
@@ -82,12 +82,12 @@ class SimuladoAuthRepository @Inject constructor(
         cargaInicial.asegurarCargado()
         val correo = Validaciones.normalizarCorreo(datos.correo)
         val celular = datos.celular.trim()
-        // La UI ya valida; se repite aquÃ­ porque el origen de datos nunca confÃ­a en el cliente.
-        require(Validaciones.esNombreValido(datos.nombre)) { "Nombre invÃ¡lido" }
-        require(Validaciones.esNombreValido(datos.apellido)) { "Apellido invÃ¡lido" }
-        require(Validaciones.esCorreoValido(correo)) { "Correo invÃ¡lido" }
-        require(Validaciones.esCelularValido(celular)) { "Celular invÃ¡lido" }
-        require(Validaciones.esContrasenaSegura(datos.contrasena)) { "ContraseÃ±a insegura" }
+        // La UI ya valida; se repite aquí porque el origen de datos nunca confía en el cliente.
+        require(Validaciones.esNombreValido(datos.nombre)) { "Nombre inválido" }
+        require(Validaciones.esNombreValido(datos.apellido)) { "Apellido inválido" }
+        require(Validaciones.esCorreoValido(correo)) { "Correo inválido" }
+        require(Validaciones.esCelularValido(celular)) { "Celular inválido" }
+        require(Validaciones.esContrasenaSegura(datos.contrasena)) { "Contraseña insegura" }
 
         if (usuarioDao.buscarPorCorreo(correo) != null) throw ErrorDominio.CorreoYaRegistrado()
         if (usuarioDao.contarPorCelular(celular) > 0) throw ErrorDominio.CelularYaRegistrado()
@@ -98,7 +98,7 @@ class SimuladoAuthRepository @Inject constructor(
             apellido = datos.apellido.trim(),
             correo = correo,
             celular = celular,
-            rol = Rol.PASAJERO.name, // El registro pÃºblico nunca crea administradores.
+            rol = Rol.PASAJERO.name, // El registro público nunca crea administradores.
             fotoUri = null,
             hashContrasena = hash,
         )
@@ -108,8 +108,8 @@ class SimuladoAuthRepository @Inject constructor(
 
     override suspend fun solicitarRecuperacion(correo: String): Result<SolicitudRecuperacion> = resultado {
         val clave = Validaciones.normalizarCorreo(correo)
-        require(Validaciones.esCorreoValido(clave)) { "Correo invÃ¡lido" }
-        // Se genera un cÃ³digo exista o no la cuenta: el flujo es idÃ©ntico en ambos casos.
+        require(Validaciones.esCorreoValido(clave)) { "Correo inválido" }
+        // Se genera un código exista o no la cuenta: el flujo es idéntico en ambos casos.
         val codigo = (0 until LONGITUD_CODIGO).joinToString("") { aleatorio.nextInt(10).toString() }
         mutexCodigos.withLock {
             codigos[clave] = CodigoPendiente(codigo, reloj.instant().plus(VIGENCIA_CODIGO))
@@ -126,10 +126,10 @@ class SimuladoAuthRepository @Inject constructor(
         codigo: String,
         nuevaContrasena: String,
     ): Result<Unit> = resultado {
-        require(Validaciones.esContrasenaSegura(nuevaContrasena)) { "ContraseÃ±a insegura" }
+        require(Validaciones.esContrasenaSegura(nuevaContrasena)) { "Contraseña insegura" }
         val clave = Validaciones.normalizarCorreo(correo)
         comprobarCodigo(clave, codigo.trim(), consumir = true)
-        // Si la cuenta no existe se responde como un cÃ³digo invÃ¡lido, sin revelar el motivo.
+        // Si la cuenta no existe se responde como un código inválido, sin revelar el motivo.
         val usuario = usuarioDao.buscarPorCorreo(clave) ?: throw ErrorDominio.CodigoInvalido()
         val hash = withContext(cpu) { hasher.hashear(nuevaContrasena) }
         usuarioDao.actualizarHash(usuario.id, hash)

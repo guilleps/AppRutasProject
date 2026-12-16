@@ -16,6 +16,8 @@ fun Throwable.aMensaje(): UiText = when (this) {
     is ErrorDominio.CodigoInvalido -> UiText.de(R.string.error_codigo_invalido)
     is ErrorDominio.CodigoExpirado -> UiText.de(R.string.error_codigo_expirado)
     is ErrorDominio.NoEncontrado -> UiText.de(R.string.error_no_encontrado)
+    is ErrorDominio.SesionRequerida -> UiText.de(R.string.error_sesion_requerida)
+    is ErrorDominio.ImagenInvalida -> UiText.de(R.string.error_imagen_invalida)
     is ErrorDominio.Duplicado -> UiText.de(
         when (campo) {
             Campo.LETRA_RUTA -> R.string.error_duplicado_letra

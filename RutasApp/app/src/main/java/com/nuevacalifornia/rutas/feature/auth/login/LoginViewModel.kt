@@ -5,7 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.nuevacalifornia.rutas.core.ui.UiText
 import com.nuevacalifornia.rutas.core.ui.aMensaje
 import com.nuevacalifornia.rutas.domain.repository.AuthRepository
-import com.nuevacalifornia.rutas.feature.auth.ValidacionCampos
+import com.nuevacalifornia.rutas.core.ui.ValidacionCampos
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject

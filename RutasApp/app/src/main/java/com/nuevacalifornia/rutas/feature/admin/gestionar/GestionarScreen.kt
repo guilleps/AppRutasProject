@@ -3,16 +3,12 @@ package com.nuevacalifornia.rutas.feature.admin.gestionar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -20,13 +16,11 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -34,6 +28,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuevacalifornia.rutas.R
 import com.nuevacalifornia.rutas.core.designsystem.componentes.DialogoConfirmacion
 import com.nuevacalifornia.rutas.core.designsystem.componentes.RutasTopBar
+import com.nuevacalifornia.rutas.core.designsystem.componentes.TarjetaMenu
 import com.nuevacalifornia.rutas.core.designsystem.theme.RutasTheme
 import com.nuevacalifornia.rutas.feature.admin.SeccionAdmin
 
@@ -96,7 +91,11 @@ fun GestionarScreen(
                 }
             }
             items(SeccionAdmin.entries, key = { it.name }) { seccion ->
-                TarjetaSeccion(seccion = seccion, onClick = { onAbrirSeccion(seccion) })
+                TarjetaMenu(
+                    titulo = stringResource(seccion.titulo),
+                    icono = seccion.icono,
+                    onClick = { onAbrirSeccion(seccion) },
+                )
             }
         }
     }
@@ -109,37 +108,6 @@ fun GestionarScreen(
             onConfirmar = { onEvento(GestionarEvento.ConfirmarCerrarSesion) },
             onDescartar = { onEvento(GestionarEvento.CancelarCerrarSesion) },
         )
-    }
-}
-
-@Composable
-private fun TarjetaSeccion(seccion: SeccionAdmin, onClick: () -> Unit) {
-    Card(
-        onClick = onClick,
-        modifier = Modifier.aspectRatio(1f),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(12.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-        ) {
-            Icon(
-                painterResource(seccion.icono),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(48.dp),
-            )
-            Text(
-                stringResource(seccion.titulo),
-                style = MaterialTheme.typography.titleMedium,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = 8.dp),
-            )
-        }
     }
 }
 

@@ -28,8 +28,8 @@ import com.nuevacalifornia.rutas.core.designsystem.componentes.SelectorDesplegab
 import com.nuevacalifornia.rutas.core.ui.formulario.FormularioUiState
 import com.nuevacalifornia.rutas.domain.model.Chofer
 import com.nuevacalifornia.rutas.feature.admin.comun.DialogoEliminar
-import com.nuevacalifornia.rutas.feature.admin.comun.EfectosFormulario
-import com.nuevacalifornia.rutas.feature.admin.comun.MensajesLista
+import com.nuevacalifornia.rutas.core.ui.formulario.EfectosFormulario
+import com.nuevacalifornia.rutas.core.ui.formulario.MensajesLista
 
 @Composable
 fun UnidadesRoute(

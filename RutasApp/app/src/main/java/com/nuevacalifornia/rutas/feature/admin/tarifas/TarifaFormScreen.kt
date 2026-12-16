@@ -14,8 +14,8 @@ import com.nuevacalifornia.rutas.core.ui.formulario.FormularioUiState
 import com.nuevacalifornia.rutas.domain.model.TipoTarifa
 import com.nuevacalifornia.rutas.domain.validacion.Validaciones
 import com.nuevacalifornia.rutas.feature.admin.TarifaFormKey
-import com.nuevacalifornia.rutas.feature.admin.comun.EfectosFormulario
-import com.nuevacalifornia.rutas.feature.admin.comun.etiqueta
+import com.nuevacalifornia.rutas.core.ui.formulario.EfectosFormulario
+import com.nuevacalifornia.rutas.core.ui.etiqueta
 
 @Composable
 fun TarifaFormRoute(clave: TarifaFormKey, onCerrar: () -> Unit) {
