@@ -9,6 +9,7 @@ import com.nuevacalifornia.rutas.domain.model.Ruta
 import com.nuevacalifornia.rutas.domain.model.Tarifa
 import com.nuevacalifornia.rutas.domain.model.TipoTarifa
 import com.nuevacalifornia.rutas.domain.model.Unidad
+import com.nuevacalifornia.rutas.domain.repository.CensuraRepository
 import com.nuevacalifornia.rutas.domain.repository.ChoferRepository
 import com.nuevacalifornia.rutas.domain.repository.ComentarioRepository
 import com.nuevacalifornia.rutas.domain.repository.HorarioRepository
@@ -112,13 +113,23 @@ class FakeUnidadRepository(iniciales: List<Unidad> = emptyList()) : TablaFake<Un
 
 class FakeComentarioRepository(iniciales: List<Comentario> = emptyList()) : ComentarioRepository {
     private val filas = MutableStateFlow(iniciales)
+    val publicados = mutableListOf<Comentario>()
+    var fallaPublicar: Throwable? = null
+
     override fun observarComentarios(rutaId: Long?) =
         filas.map { l -> l.filter { rutaId == null || it.rutaId == rutaId } }
     override suspend fun publicar(comentario: Comentario): Result<Long> {
+        fallaPublicar?.let { return Result.failure(it) }
+        publicados += comentario
         val id = filas.value.size + 1L
         filas.value = filas.value + comentario.copy(id = id)
         return Result.success(id)
     }
+}
+
+class FakeCensuraRepository(palabras: List<String> = listOf("tonto", "idiota")) : CensuraRepository {
+    private val filas = MutableStateFlow(palabras)
+    override fun observarPalabras(): Flow<List<String>> = filas
 }
 
 // ---------- Datos de prueba ----------

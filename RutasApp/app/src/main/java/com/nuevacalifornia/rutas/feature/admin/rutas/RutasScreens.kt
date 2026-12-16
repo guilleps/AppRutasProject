@@ -21,49 +21,31 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.nuevacalifornia.rutas.BuildConfig
 import com.nuevacalifornia.rutas.R
 import com.nuevacalifornia.rutas.core.designsystem.componentes.CampoTexto
 import com.nuevacalifornia.rutas.core.designsystem.componentes.FormularioGestion
+import com.nuevacalifornia.rutas.core.designsystem.componentes.InsigniaRuta
 import com.nuevacalifornia.rutas.core.designsystem.componentes.ItemGestion
+import com.nuevacalifornia.rutas.core.designsystem.componentes.colorDeHex
+import com.nuevacalifornia.rutas.core.mapa.mapaDisponible
+import com.nuevacalifornia.rutas.core.ui.etiqueta
 import com.nuevacalifornia.rutas.core.designsystem.componentes.ListaGestion
 import com.nuevacalifornia.rutas.core.designsystem.componentes.Mensaje
 import com.nuevacalifornia.rutas.core.ui.UiText
 import com.nuevacalifornia.rutas.core.ui.formulario.FormularioUiState
 import com.nuevacalifornia.rutas.domain.model.Sentido
 import com.nuevacalifornia.rutas.feature.admin.comun.DialogoEliminar
-import com.nuevacalifornia.rutas.feature.admin.comun.EfectosFormulario
-import com.nuevacalifornia.rutas.feature.admin.comun.MensajesLista
-
-/** "#2E7D32" → Color. Si el texto no es válido devuelve gris (nunca falla en la UI). */
-fun colorDeHex(hex: String?): Color = runCatching {
-    Color(android.graphics.Color.parseColor(hex))
-}.getOrDefault(Color.Gray)
-
-@Composable
-fun InsigniaRuta(letra: String, colorHex: String, modifier: Modifier = Modifier) {
-    Box(
-        modifier = modifier
-            .size(40.dp)
-            .clip(CircleShape)
-            .background(colorDeHex(colorHex)),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(letra, color = Color.White, fontWeight = FontWeight.Bold)
-    }
-}
+import com.nuevacalifornia.rutas.core.ui.formulario.EfectosFormulario
+import com.nuevacalifornia.rutas.core.ui.formulario.MensajesLista
 
 @Composable
 fun RutasRoute(
@@ -121,8 +103,7 @@ fun RutaFormRoute(id: Long?, onCerrar: () -> Unit) {
     RutaFormScreen(
         estado = estado,
         sentido = sentido,
-        // Sin clave el SDK de Maps cierra la app al iniciar el mapa, así que ni se intenta.
-        mapaDisponible = BuildConfig.MAPS_API_KEY.isNotBlank(),
+        mapaDisponible = mapaDisponible(),
         onEvento = viewModel::onEvento,
         onGuardar = viewModel::guardar,
         onReiniciar = viewModel::reiniciar,
@@ -224,9 +205,6 @@ fun RutaFormScreen(
         }
     }
 }
-
-private val Sentido.etiqueta: Int
-    get() = if (this == Sentido.IDA) R.string.ruta_sentido_ida else R.string.ruta_sentido_vuelta
 
 @Composable
 private fun TextoError(texto: UiText, prefijo: String? = null) {

@@ -40,6 +40,18 @@ interface UsuarioDao {
     @Query("UPDATE usuarios SET hash_contrasena = :hash WHERE id = :id")
     suspend fun actualizarHash(id: Long, hash: String)
 
+    @Query("SELECT COUNT(*) FROM usuarios WHERE celular = :celular AND id != :excluirId")
+    suspend fun contarPorCelularExcepto(celular: String, excluirId: Long): Int
+
+    @Query("UPDATE usuarios SET nombre = :nombre, apellido = :apellido, celular = :celular WHERE id = :id")
+    suspend fun actualizarDatos(id: Long, nombre: String, apellido: String, celular: String): Int
+
+    @Query("SELECT foto_uri FROM usuarios WHERE id = :id")
+    suspend fun fotoDe(id: Long): String?
+
+    @Query("UPDATE usuarios SET foto_uri = :fotoUri WHERE id = :id")
+    suspend fun actualizarFoto(id: Long, fotoUri: String?): Int
+
     @Query("SELECT COUNT(*) FROM usuarios")
     suspend fun contar(): Int
 }

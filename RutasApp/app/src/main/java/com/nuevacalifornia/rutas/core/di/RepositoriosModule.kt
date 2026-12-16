@@ -1,5 +1,7 @@
 package com.nuevacalifornia.rutas.core.di
 
+import com.nuevacalifornia.rutas.data.archivos.AlmacenFotosPerfil
+import com.nuevacalifornia.rutas.data.archivos.AndroidAlmacenFotosPerfil
 import com.nuevacalifornia.rutas.data.repository.DefaultCensuraRepository
 import com.nuevacalifornia.rutas.data.repository.DefaultChoferRepository
 import com.nuevacalifornia.rutas.data.repository.DefaultComentarioRepository
@@ -49,4 +51,5 @@ abstract class RepositoriosModule {
     @Binds abstract fun unidad(impl: DefaultUnidadRepository): UnidadRepository
     @Binds abstract fun comentario(impl: DefaultComentarioRepository): ComentarioRepository
     @Binds abstract fun censura(impl: DefaultCensuraRepository): CensuraRepository
+    @Binds abstract fun fotosPerfil(impl: AndroidAlmacenFotosPerfil): AlmacenFotosPerfil
 }

@@ -108,6 +108,9 @@ dependencies {
     // Mapa (F2.6: dibujar recorridos; F4: mapa del pasajero)
     implementation(libs.maps.compose)
 
+    // Imágenes (F3.4: foto de perfil; solo archivos locales, sin módulo de red)
+    implementation(libs.coil.compose)
+
     // Tests unitarios
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)

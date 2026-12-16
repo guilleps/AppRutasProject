@@ -18,8 +18,8 @@ import com.nuevacalifornia.rutas.core.designsystem.componentes.aTextoHora
 import com.nuevacalifornia.rutas.core.ui.formulario.FormularioUiState
 import com.nuevacalifornia.rutas.domain.model.Ruta
 import com.nuevacalifornia.rutas.feature.admin.comun.DialogoEliminar
-import com.nuevacalifornia.rutas.feature.admin.comun.EfectosFormulario
-import com.nuevacalifornia.rutas.feature.admin.comun.MensajesLista
+import com.nuevacalifornia.rutas.core.ui.formulario.EfectosFormulario
+import com.nuevacalifornia.rutas.core.ui.formulario.MensajesLista
 
 @Composable
 fun HorariosRoute(

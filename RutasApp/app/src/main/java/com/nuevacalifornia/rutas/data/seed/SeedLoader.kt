@@ -19,6 +19,7 @@ import com.nuevacalifornia.rutas.data.seguridad.HasherContrasena
 import com.nuevacalifornia.rutas.domain.model.Rol
 import com.nuevacalifornia.rutas.domain.model.Sentido
 import com.nuevacalifornia.rutas.domain.model.TipoTarifa
+import com.nuevacalifornia.rutas.domain.model.Usuario
 import com.nuevacalifornia.rutas.domain.validacion.Validaciones
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.FileNotFoundException
@@ -149,7 +150,7 @@ class SeedLoader @Inject constructor(
         val ahora = Instant.now()
         db.withWriteTransaction {
             val idsPorCorreo = entidades.associate { it.correo to db.usuarioDao().insertar(it) }
-            val nombrePorCorreo = entidades.associate { it.correo to "${it.nombre} ${it.apellido}" }
+            val nombrePorCorreo = entidades.associate { it.correo to Usuario.nombrePublico(it.nombre, it.apellido) }
             db.comentarioDao().insertarTodos(
                 comentarios.mapNotNull { c ->
                     val correo = Validaciones.normalizarCorreo(c.correoAutor)

@@ -8,7 +8,7 @@ import com.nuevacalifornia.rutas.core.ui.aMensaje
 import com.nuevacalifornia.rutas.domain.error.ErrorDominio
 import com.nuevacalifornia.rutas.domain.repository.AuthRepository
 import com.nuevacalifornia.rutas.domain.validacion.Validaciones
-import com.nuevacalifornia.rutas.feature.auth.ValidacionCampos
+import com.nuevacalifornia.rutas.core.ui.ValidacionCampos
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.channels.Channel

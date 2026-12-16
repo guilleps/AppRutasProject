@@ -18,20 +18,17 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.unit.dp
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.model.CameraPosition
-import com.google.android.gms.maps.model.LatLng
-import com.google.android.gms.maps.model.LatLngBounds
 import com.google.maps.android.compose.Circle
 import com.google.maps.android.compose.GoogleMap
 import com.google.maps.android.compose.MapUiSettings
 import com.google.maps.android.compose.Polyline
 import com.google.maps.android.compose.rememberCameraPositionState
+import com.nuevacalifornia.rutas.core.designsystem.componentes.colorDeHex
+import com.nuevacalifornia.rutas.core.mapa.TRUJILLO
+import com.nuevacalifornia.rutas.core.mapa.aLatLng
+import com.nuevacalifornia.rutas.core.mapa.limitesDe
 import com.nuevacalifornia.rutas.domain.model.Coordenada
 import com.nuevacalifornia.rutas.domain.model.Sentido
-
-/** Plaza de Armas de Trujillo: centro por defecto del mapa. */
-private val TRUJILLO = LatLng(-8.1116, -79.0287)
-
-private fun Coordenada.aLatLng() = LatLng(latitud, longitud)
 
 /**
  * Mapa para marcar el recorrido (CU Agregar/Modificar ruta, D13): cada toque agrega un punto al
@@ -55,9 +52,7 @@ fun MapaRecorrido(
 
     // Al abrir una ruta existente, encuadra su recorrido una sola vez.
     LaunchedEffect(Unit) {
-        val todos = (datos.ida + datos.vuelta).map { it.aLatLng() }
-        if (todos.size >= 2) {
-            val limites = LatLngBounds.builder().apply { todos.forEach(::include) }.build()
+        limitesDe(datos.ida + datos.vuelta)?.let { limites ->
             runCatching { camara.move(CameraUpdateFactory.newLatLngBounds(limites, 80)) }
         }
     }

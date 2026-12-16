@@ -1,6 +1,7 @@
-﻿package com.nuevacalifornia.rutas.core.designsystem.componentes
+package com.nuevacalifornia.rutas.core.designsystem.componentes
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -30,6 +31,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentType
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import com.nuevacalifornia.rutas.R
 import com.nuevacalifornia.rutas.core.ui.UiText
@@ -37,7 +39,7 @@ import com.nuevacalifornia.rutas.domain.validacion.Validaciones
 import kotlinx.coroutines.flow.drop
 
 /**
- * Campo de texto con etiqueta, Ã­cono y mensaje de error. Recorta la entrada a [maxCaracteres]
+ * Campo de texto con etiqueta, ícono y mensaje de error. Recorta la entrada a [maxCaracteres]
  * para evitar textos desmesurados desde la propia UI.
  */
 @Composable
@@ -73,11 +75,51 @@ fun CampoTexto(
 }
 
 /**
- * Campo de contraseÃ±a (SecureTextField) con botÃ³n para mostrar u ocultar.
+ * Texto de varias líneas con contador "n/[maxCaracteres]". Al llegar al límite no deja seguir
+ * escribiendo (también recorta lo que se pegue) y muestra [mensajeLimite].
+ */
+@Composable
+fun CampoTextoLargo(
+    valor: String,
+    onCambio: (String) -> Unit,
+    etiqueta: String,
+    maxCaracteres: Int,
+    mensajeLimite: String,
+    modifier: Modifier = Modifier,
+    error: UiText? = null,
+    ayuda: String? = null,
+    habilitado: Boolean = true,
+) {
+    val enLimite = valor.length >= maxCaracteres
+    val contador = stringResource(R.string.contador_caracteres, valor.length, maxCaracteres)
+    OutlinedTextField(
+        value = valor,
+        onValueChange = { onCambio(it.take(maxCaracteres)) },
+        label = { Text(etiqueta) },
+        isError = error != null || enLimite,
+        supportingText = {
+            Row {
+                Text(
+                    text = error?.asString() ?: if (enLimite) mensajeLimite else ayuda.orEmpty(),
+                    modifier = Modifier.weight(1f),
+                )
+                Text(contador)
+            }
+        },
+        enabled = habilitado,
+        minLines = 5,
+        maxLines = 10,
+        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+        modifier = modifier.fillMaxWidth(),
+    )
+}
+
+/**
+ * Campo de contraseña (SecureTextField) con botón para mostrar u ocultar.
  *
  * - No se autocorrige ni se copia: el campo seguro desactiva copiar/cortar.
- * - El texto se guarda con `remember`, no con `rememberSaveable`, para que la contraseÃ±a nunca
- *   termine en el estado guardado de la Activity. Tras una rotaciÃ³n se recupera desde el ViewModel.
+ * - El texto se guarda con `remember`, no con `rememberSaveable`, para que la contraseña nunca
+ *   termine en el estado guardado de la Activity. Tras una rotación se recupera desde el ViewModel.
  */
 @Composable
 fun CampoContrasena(
@@ -96,13 +138,13 @@ fun CampoContrasena(
     val cambio by rememberUpdatedState(onCambio)
     val valorActual by rememberUpdatedState(valor)
 
-    // UI â†’ ViewModel (solo lo que escribe la persona, no los cambios que vienen del ViewModel)
+    // UI → ViewModel (solo lo que escribe la persona, no los cambios que vienen del ViewModel)
     LaunchedEffect(estadoTexto) {
         snapshotFlow { estadoTexto.text.toString() }
             .drop(1)
             .collect { if (it != valorActual) cambio(it) }
     }
-    // ViewModel â†’ UI (por ejemplo, cuando el ViewModel limpia la contraseÃ±a)
+    // ViewModel → UI (por ejemplo, cuando el ViewModel limpia la contraseña)
     LaunchedEffect(valor) {
         if (estadoTexto.text.toString() != valor) estadoTexto.setTextAndPlaceCursorAtEnd(valor)
     }

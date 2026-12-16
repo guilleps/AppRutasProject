@@ -4,6 +4,7 @@ import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,6 +18,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -33,6 +36,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.nuevacalifornia.rutas.R
+import com.nuevacalifornia.rutas.core.ui.LocalAvisos
 import com.nuevacalifornia.rutas.core.ui.UiText
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -60,6 +64,26 @@ fun RutasTopBar(
             navigationIconContentColor = MaterialTheme.colorScheme.onPrimary,
             actionIconContentColor = MaterialTheme.colorScheme.onPrimary,
         ),
+    )
+}
+
+/**
+ * Estructura base de una pantalla: barra superior con el título y los mensajes breves del grafo
+ * ([LocalAvisos]). [onAtras] nulo = raíz de una pestaña, sin flecha de volver.
+ */
+@Composable
+fun Pantalla(
+    titulo: String,
+    modifier: Modifier = Modifier,
+    onAtras: (() -> Unit)? = null,
+    acciones: @Composable RowScope.() -> Unit = {},
+    contenido: @Composable (PaddingValues) -> Unit,
+) {
+    Scaffold(
+        modifier = modifier,
+        topBar = { RutasTopBar(titulo = titulo, onAtras = onAtras, acciones = acciones) },
+        snackbarHost = { SnackbarHost(LocalAvisos.current.host) },
+        content = contenido,
     )
 }
 
